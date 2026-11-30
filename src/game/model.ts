@@ -40,7 +40,7 @@ export interface Game {
 
 export interface Settings {
   theme: 'light' | 'dark' | 'system';
-  language: 'uk';
+  language: 'uk' | 'en';
   highlightMatchingNumbers: boolean;
   highlightConflicts: boolean;
   autoRemoveNotes: boolean;

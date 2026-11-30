@@ -95,6 +95,10 @@ function classicId() {
 
 export const useSessionStore = create<Session>((set, get) => {
   function switchGame(game: Game) {
+    persistClock(false);
+    // Continuing the current game must use the snapshot just checkpointed.
+    const current = get().game;
+    if (current?.id === game.id) game = current;
     set({
       game, selected: null, notesMode: false, hint: null, explainedEliminations: 0, feedback: null, paused: false,
       startedAt: null,
@@ -118,8 +122,8 @@ export const useSessionStore = create<Session>((set, get) => {
   }
 
   function syncClock() {
-    const { focused, foreground, windowFocused, paused, game, startedAt } = get();
-    const shouldRun = focused && foreground && windowFocused && !paused && game?.status === 'playing';
+    const { focused, foreground, windowFocused, paused, busy, game, startedAt } = get();
+    const shouldRun = focused && foreground && windowFocused && !paused && !busy && game?.status === 'playing';
     if (shouldRun && startedAt === null) set({ startedAt: performance.now() });
     if (!shouldRun && startedAt !== null) persistClock(false);
   }
@@ -168,12 +172,14 @@ export const useSessionStore = create<Session>((set, get) => {
   async function open(create: () => Promise<Game>): Promise<boolean> {
     if (get().busy) return false;
     set({ busy: true });
+    syncClock();
     try {
       await flushSaves();
       switchGame(await create());
       return true;
     } finally {
       set({ busy: false });
+      syncClock();
     }
   }
 

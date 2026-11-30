@@ -213,7 +213,7 @@ test('round-trips every preference and keeps it after reopening the repository',
   assert.equal((await repository.getSettings()).mistakeLimit, null);
   const settings: Settings = {
     theme: 'dark',
-    language: 'uk',
+    language: 'en',
     highlightMatchingNumbers: false,
     highlightConflicts: false,
     autoRemoveNotes: false,

@@ -4,9 +4,9 @@ export function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-export function formatDate(date: string): string {
+export function formatDate(date: string, language: 'uk' | 'en' = 'uk'): string {
   const [year, month, day] = date.split('-').map(Number);
-  return new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'uk-UA', { day: 'numeric', month: 'long', year: 'numeric' })
     .format(new Date(year, month - 1, day));
 }
 
@@ -19,7 +19,8 @@ export function formatTime(ms: number): string {
   return hours ? `${hours}:${time}` : time;
 }
 
-export function formatDays(days: number): string {
+export function formatDays(days: number, language: 'uk' | 'en' = 'uk'): string {
+  if (language === 'en') return `${days} ${days === 1 ? 'day' : 'days'}`;
   const lastDigit = days % 10;
   const lastTwoDigits = days % 100;
   const teens = lastTwoDigits >= 11 && lastTwoDigits <= 14;

@@ -2,18 +2,19 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 
 import type { Game } from '../../game/model';
-import { uk } from '../../localization/uk';
+import { useLocalization } from '../../localization/useLocalization';
 import { useTheme } from '../../theme/theme';
 import { formatTime } from '../../utils/format';
 import { Card } from '../ui/controls';
 
 export function GameResult({ game }: { game: Game }) {
+  const { t } = useLocalization();
   const theme = useTheme();
   const won = game.status === 'won';
   const facts = [
-    [uk.common.time, formatTime(game.elapsedMs)],
-    [uk.common.mistakes, String(game.mistakes)],
-    [uk.common.hints, String(game.hintsUsed)],
+    [t.common.time, formatTime(game.elapsedMs)],
+    [t.common.mistakes, String(game.mistakes)],
+    [t.common.hints, String(game.hintsUsed)],
   ];
   return (
     <Animated.View entering={FadeIn.duration(180).reduceMotion(ReduceMotion.System)}>
@@ -22,9 +23,9 @@ export function GameResult({ game }: { game: Game }) {
           <Text style={[styles.markText, { color: won ? theme.primary : theme.warning }]}>{won ? '✓' : '!'}</Text>
         </View>
         <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
-          {won ? uk.game.won : uk.game.lost}
+          {won ? t.game.won : t.game.lost}
         </Text>
-        <Text style={[styles.level, { color: theme.muted }]}>{uk.difficulty[game.difficulty]}</Text>
+        <Text style={[styles.level, { color: theme.muted }]}>{t.difficulty[game.difficulty]}</Text>
         <View style={[styles.facts, { borderTopColor: theme.border }]}>
           {facts.map(([label, value]) => (
             <View style={styles.fact} key={label}>

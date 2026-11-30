@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import type { Difficulty } from '../../engine';
-import { uk } from '../../localization/uk';
+import { useLocalization } from '../../localization/useLocalization';
 import { useSessionStore } from '../../store/sessionStore';
 import { useTheme } from '../../theme/theme';
 import { SectionTitle, Sheet, Status } from '../ui/controls';
@@ -12,6 +12,7 @@ export function NewGameSheet({ onClose, onStarted }: {
   onClose: () => void;
   onStarted?: () => void;
 }) {
+  const { t } = useLocalization();
   const theme = useTheme();
   const busy = useSessionStore((state) => state.busy);
   const startClassic = useSessionStore((state) => state.startClassic);
@@ -29,10 +30,10 @@ export function NewGameSheet({ onClose, onStarted }: {
   }
 
   return (
-    <Sheet title={uk.home.chooseLevel} onClose={() => { if (!busy) onClose(); }}>
-      {busy ? <Status loading message={uk.common.generating} /> : (
+    <Sheet title={t.home.chooseLevel} onClose={() => { if (!busy) onClose(); }}>
+      {busy ? <Status loading message={t.common.generating} /> : (
         <>
-          {error && <Status message={uk.common.startError} />}
+          {error && <Status message={t.common.startError} />}
           {difficultyLevels.map((difficulty) => (
             <Pressable
               key={difficulty}
@@ -44,7 +45,7 @@ export function NewGameSheet({ onClose, onStarted }: {
               ]}
             >
               <DifficultyMark difficulty={difficulty} />
-              <SectionTitle>{uk.difficulty[difficulty]}</SectionTitle>
+              <SectionTitle>{t.difficulty[difficulty]}</SectionTitle>
               <Text style={[styles.chevron, { color: theme.primary }]}>›</Text>
             </Pressable>
           ))}

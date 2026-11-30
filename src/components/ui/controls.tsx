@@ -6,7 +6,7 @@ import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { uk } from '../../localization/uk';
+import { useLocalization } from '../../localization/useLocalization';
 import { layout, useTheme } from '../../theme/theme';
 import { BackIcon } from './BackIcon';
 
@@ -66,13 +66,14 @@ export function PageHeading({ title, subtitle, onBack, inline = false }: {
   onBack: () => void;
   inline?: boolean;
 }) {
+  const { t } = useLocalization();
   const theme = useTheme();
   return (
     <View style={styles.heading}>
       <View style={[styles.heading, inline && styles.headingRow]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={uk.common.back}
+          accessibilityLabel={t.common.back}
           onPress={onBack}
           style={({ pressed }) => [
             styles.back,
@@ -108,11 +109,12 @@ export function Sheet({ title, children, onClose }: PropsWithChildren<{
   title: string;
   onClose: () => void;
 }>) {
+  const { t } = useLocalization();
   const theme = useTheme();
   return (
     <Modal transparent visible onRequestClose={onClose}>
       <GestureHandlerRootView style={styles.backdrop}>
-        <Pressable accessibilityRole="button" accessibilityLabel={uk.common.close} onPress={onClose} style={styles.outsideSheet} />
+        <Pressable accessibilityRole="button" accessibilityLabel={t.common.close} onPress={onClose} style={styles.outsideSheet} />
         <View style={styles.sheetRow}>
           <Pressable accessible={false} onPress={onClose} style={styles.outsideSheet} />
           <SafeAreaView
@@ -123,7 +125,7 @@ export function Sheet({ title, children, onClose }: PropsWithChildren<{
             <ScrollView contentContainerStyle={styles.sheetContent} keyboardShouldPersistTaps="handled" bounces={false}>
               <View style={styles.sheetHeading}>
                 <Text accessibilityRole="header" style={[styles.sheetTitle, { color: theme.text }]}>{title}</Text>
-                <Pressable accessibilityRole="button" accessibilityLabel={uk.common.close} onPress={onClose} style={styles.close}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t.common.close} onPress={onClose} style={styles.close}>
                   <Text style={[styles.glyph, { color: theme.muted }]}>×</Text>
                 </Pressable>
               </View>

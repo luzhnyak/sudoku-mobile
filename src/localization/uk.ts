@@ -90,6 +90,7 @@ export const uk = {
     resetError: 'Не вдалося скинути статистику. Спробуй знову.',
   },
   settings: {
+    language: 'Мова',
     appearance: 'Вигляд',
     light: 'Світла',
     dark: 'Темна',

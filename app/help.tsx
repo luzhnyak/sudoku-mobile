@@ -3,31 +3,32 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Card, Page, PageHeading, SectionTitle } from '../src/components/ui/controls';
 import { goBack } from '../src/hooks/navigation';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { useTheme } from '../src/theme/theme';
 
 export default function HelpScreen() {
+  const { t } = useLocalization();
   const theme = useTheme();
   const version = Constants.expoConfig?.version;
   const bodyStyle = [styles.body, { color: theme.text }];
 
   return (
     <Page>
-      <PageHeading title={uk.help.title} onBack={goBack} inline />
+      <PageHeading title={t.help.title} onBack={goBack} inline />
       <Card>
-        <SectionTitle>{uk.help.rulesTitle}</SectionTitle>
-        {uk.help.rules.map((rule) => <Text key={rule} style={bodyStyle}>{rule}</Text>)}
+        <SectionTitle>{t.help.rulesTitle}</SectionTitle>
+        {t.help.rules.map((rule) => <Text key={rule} style={bodyStyle}>{rule}</Text>)}
       </Card>
       <Card>
-        <SectionTitle>{uk.help.controlsTitle}</SectionTitle>
-        <Text style={bodyStyle}>{uk.help.controls}</Text>
-        <Text style={bodyStyle}>{uk.help.remaining}</Text>
+        <SectionTitle>{t.help.controlsTitle}</SectionTitle>
+        <Text style={bodyStyle}>{t.help.controls}</Text>
+        <Text style={bodyStyle}>{t.help.remaining}</Text>
       </Card>
       <Card>
-        <SectionTitle>{uk.help.aboutTitle}</SectionTitle>
-        <Text style={bodyStyle}>{uk.help.about}</Text>
-        {version && <Text style={[styles.version, { color: theme.muted }]}>{uk.help.version(version)}</Text>}
-        <Text style={[styles.dedication, { color: theme.primary }]}>{uk.help.dedication}</Text>
+        <SectionTitle>{t.help.aboutTitle}</SectionTitle>
+        <Text style={bodyStyle}>{t.help.about}</Text>
+        {version && <Text style={[styles.version, { color: theme.muted }]}>{t.help.version(version)}</Text>}
+        <Text style={[styles.dedication, { color: theme.primary }]}>{t.help.dedication}</Text>
       </Card>
     </Page>
   );

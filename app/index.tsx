@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { NewGameSheet } from '../src/components/game/NewGameSheet';
 import { Button, Page } from '../src/components/ui/controls';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { useSessionStore } from '../src/store/sessionStore';
 import { useTheme } from '../src/theme/theme';
 import { formatTime } from '../src/utils/format';
@@ -12,12 +12,13 @@ import { formatTime } from '../src/utils/format';
 const preview = [3, 0, 6, 0, 5, 0, 2, 0, 9];
 
 function BrandCard() {
+  const { t } = useLocalization();
   const theme = useTheme();
   return (
     <View style={[styles.hero, { backgroundColor: theme.hero }]}>
       <View style={styles.heroCopy}>
-        <Text accessibilityRole="header" style={styles.heroTitle} adjustsFontSizeToFit numberOfLines={1}>{uk.appName}</Text>
-        <Text style={[styles.heroCaption, { color: theme.heroMuted }]}>{uk.home.classic}</Text>
+        <Text accessibilityRole="header" style={styles.heroTitle} adjustsFontSizeToFit numberOfLines={1}>{t.appName}</Text>
+        <Text style={[styles.heroCaption, { color: theme.heroMuted }]}>{t.home.classic}</Text>
       </View>
       <View style={[styles.mosaic, { borderColor: theme.heroBorder }]} importantForAccessibility="no-hide-descendants">
         {preview.map((digit, index) => (
@@ -36,6 +37,7 @@ function BrandCard() {
 }
 
 export default function HomeScreen() {
+  const { t } = useLocalization();
   const theme = useTheme();
   const latest = useSessionStore((state) => state.latestActive);
   const continueGame = useSessionStore((state) => state.continueGame);
@@ -53,17 +55,17 @@ export default function HomeScreen() {
     <Page fullWidth={false} contentStyle={styles.page}>
       <BrandCard />
       <View style={styles.actions}>
-        <Button label={uk.home.newGame} onPress={() => setChooserOpen(true)} glyph="+" />
+        <Button label={t.home.newGame} onPress={() => setChooserOpen(true)} glyph="+" />
         {latest && (
           <>
             <Button
-              label={uk.home.continue}
+              label={t.home.continue}
               variant="secondary"
               glyph="▶"
               onPress={() => { if (continueGame()) router.navigate('/game'); }}
             />
             <Text style={[styles.resumeDetail, { color: theme.muted }]}>
-              {latest.type === 'daily' ? uk.home.daily : uk.difficulty[latest.difficulty]} · {formatTime(latest.elapsedMs)}
+              {latest.type === 'daily' ? t.home.daily : t.difficulty[latest.difficulty]} · {formatTime(latest.elapsedMs)}
             </Text>
           </>
         )}
@@ -80,8 +82,8 @@ export default function HomeScreen() {
           <Text style={[styles.navigationIcon, { color: theme.primary }]}>▦</Text>
         </View>
         <View style={styles.dailyCopy}>
-          <Text style={[styles.navLabel, { color: theme.text }]}>{uk.home.daily}</Text>
-          <Text style={[styles.navDetail, { color: theme.muted }]}>{uk.home.dailyDescription}</Text>
+          <Text style={[styles.navLabel, { color: theme.text }]}>{t.home.daily}</Text>
+          <Text style={[styles.navDetail, { color: theme.muted }]}>{t.home.dailyDescription}</Text>
         </View>
         <Text style={[styles.chevron, { color: theme.primary }]}>›</Text>
       </Pressable>
@@ -95,7 +97,7 @@ export default function HomeScreen() {
           ]}
         >
           <Text style={[styles.navigationIcon, { color: theme.primary }]}>▥</Text>
-          <Text style={[styles.navLabel, { color: theme.text }]}>{uk.home.stats}</Text>
+          <Text style={[styles.navLabel, { color: theme.text }]}>{t.home.stats}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -106,10 +108,10 @@ export default function HomeScreen() {
           ]}
         >
           <Text style={[styles.navigationIcon, { color: theme.primary }]}>⚙</Text>
-          <Text style={[styles.navLabel, { color: theme.text }]}>{uk.home.settings}</Text>
+          <Text style={[styles.navLabel, { color: theme.text }]}>{t.home.settings}</Text>
         </Pressable>
       </View>
-      <Button label={uk.help.title} variant="quiet" onPress={() => router.push('/help')} />
+      <Button label={t.help.title} variant="quiet" onPress={() => router.push('/help')} />
       {chooserOpen && (
         <NewGameSheet onClose={() => setChooserOpen(false)} onStarted={() => router.navigate('/game')} />
       )}

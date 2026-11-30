@@ -4,7 +4,7 @@ import { PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 import { columnOf, digitBit, DIGITS, PEERS, rowOf, SIZE } from '../../engine';
 import type { Game, Settings } from '../../game/model';
 import { cellWarnings } from '../../game/rules';
-import { uk } from '../../localization/uk';
+import { useLocalization } from '../../localization/useLocalization';
 import { useTheme } from '../../theme/theme';
 import type { Theme } from '../../theme/theme';
 
@@ -45,6 +45,7 @@ const NotesGrid = memo(function NotesGrid({ notes, color, fontSize }: { notes: n
 const SudokuCell = memo(function SudokuCell({
   index, value, notes, given, selected, peer, matching, conflicted, incorrect, hinted, fontSize, theme, onSelect,
 }: CellProps) {
+  const { t } = useLocalization();
   const row = rowOf(index);
   const column = columnOf(index);
   const danger = conflicted || incorrect;
@@ -54,11 +55,11 @@ const SudokuCell = memo(function SudokuCell({
   if (danger) fill = theme.warningTint;
   if (selected && !danger && !hinted) fill = theme.selected;
   const color = danger ? theme.warning : hinted ? theme.hint : given ? theme.text : theme.primary;
-  const accessibleNotes = notes ? `${uk.game.notes}: ${DIGITS.filter((digit) => notes & digitBit(digit)).join(', ')}` : '';
+  const accessibleNotes = notes ? `${t.game.notes}: ${DIGITS.filter((digit) => notes & digitBit(digit)).join(', ')}` : '';
   const label = [
-    uk.game.cell(row + 1, column + 1), value || accessibleNotes || uk.game.empty,
-    given && uk.game.given, conflicted && uk.game.conflict, incorrect && uk.game.incorrect,
-    hinted && uk.game.hint,
+    t.game.cell(row + 1, column + 1), value || accessibleNotes || t.game.empty,
+    given && t.game.given, conflicted && t.game.conflict, incorrect && t.game.incorrect,
+    hinted && t.game.hint,
   ].filter(Boolean).join('. ');
 
   return (

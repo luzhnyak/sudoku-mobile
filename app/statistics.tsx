@@ -5,7 +5,7 @@ import { Button, Card, Page, PageHeading, SectionTitle, Sheet, Status } from '..
 import { difficultyLevels } from '../src/components/ui/DifficultyMark';
 import { getRepository } from '../src/database';
 import { goBack, useFocusedResource } from '../src/hooks/navigation';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { flushSaves, useSessionStore } from '../src/store/sessionStore';
 import { useTheme } from '../src/theme/theme';
 import { formatDate, formatDays, formatTime, localDate } from '../src/utils/format';
@@ -14,6 +14,7 @@ const filters = ['all', ...difficultyLevels] as const;
 type Filter = (typeof filters)[number];
 
 export default function StatisticsScreen() {
+  const { t, language } = useLocalization();
   const theme = useTheme();
   const [filter, setFilter] = useState<Filter>('all');
   const [visibleDays, setVisibleDays] = useState(7);
@@ -25,7 +26,7 @@ export default function StatisticsScreen() {
     return (await getRepository()).getStatistics(localDate());
   }, []);
   const { data, error, retry } = useFocusedResource(load);
-  const time = (value: number | null) => value === null ? uk.statistics.empty : formatTime(value);
+  const time = (value: number | null) => value === null ? t.statistics.empty : formatTime(value);
   const stats = data ? (filter === 'all' ? data.total : data.byDifficulty[filter]) : null;
   const rate = stats?.started ? Math.round(stats.completed * 100 / stats.started) : 0;
 
@@ -56,12 +57,12 @@ export default function StatisticsScreen() {
 
   return (
     <Page fullWidth>
-      <PageHeading title={uk.home.stats} onBack={goBack} inline />
-      {error && <Status message={uk.common.error} action={<Button label={uk.common.retry} onPress={retry} />} />}
-      {!error && !data && <Status loading message={uk.common.loading} />}
+      <PageHeading title={t.home.stats} onBack={goBack} inline />
+      {error && <Status message={t.common.error} action={<Button label={t.common.retry} onPress={retry} />} />}
+      {!error && !data && <Status loading message={t.common.loading} />}
       {data && stats && (
         <>
-          <SectionTitle>{uk.statistics.byDifficulty}</SectionTitle>
+          <SectionTitle>{t.statistics.byDifficulty}</SectionTitle>
           <View style={styles.filters}>
             {filters.map((item) => {
               const active = item === filter;
@@ -77,7 +78,7 @@ export default function StatisticsScreen() {
                   ]}
                 >
                   <Text style={[styles.filterLabel, { color: active ? theme.primary : theme.muted }]}>
-                    {item === 'all' ? uk.statistics.all : uk.difficulty[item]}
+                    {item === 'all' ? t.statistics.all : t.difficulty[item]}
                   </Text>
                 </Pressable>
               );
@@ -85,53 +86,53 @@ export default function StatisticsScreen() {
           </View>
           <Card>
             <View style={styles.summary}>
-              <Metric label={uk.statistics.started} value={String(stats.started)} />
-              <Metric label={uk.statistics.won} value={String(stats.won)} />
-              <Metric label={uk.statistics.rate} value={`${rate}%`} />
+              <Metric label={t.statistics.started} value={String(stats.started)} />
+              <Metric label={t.statistics.won} value={String(stats.won)} />
+              <Metric label={t.statistics.rate} value={`${rate}%`} />
             </View>
           </Card>
           <Card>
-            <MetricRow label={uk.statistics.best} value={time(stats.bestMs)} />
-            <MetricRow label={uk.statistics.average} value={time(stats.averageMs)} />
-            <MetricRow label={uk.common.mistakes} value={String(stats.mistakes)} />
-            <MetricRow label={uk.common.hints} value={String(stats.hintsUsed)} />
+            <MetricRow label={t.statistics.best} value={time(stats.bestMs)} />
+            <MetricRow label={t.statistics.average} value={time(stats.averageMs)} />
+            <MetricRow label={t.common.mistakes} value={String(stats.mistakes)} />
+            <MetricRow label={t.common.hints} value={String(stats.hintsUsed)} />
           </Card>
-          <SectionTitle>{uk.statistics.daily}</SectionTitle>
+          <SectionTitle>{t.statistics.daily}</SectionTitle>
           <Card>
-            <MetricRow label={uk.daily.streak} value={formatDays(data.currentStreak)} />
-            <MetricRow label={uk.daily.bestStreak} value={formatDays(data.longestStreak)} />
+            <MetricRow label={t.daily.streak} value={formatDays(data.currentStreak, language)} />
+            <MetricRow label={t.daily.bestStreak} value={formatDays(data.longestStreak, language)} />
           </Card>
           {data.dailyResults.length > 0 && (
             <>
-              <SectionTitle>{uk.statistics.dailyResults}</SectionTitle>
+              <SectionTitle>{t.statistics.dailyResults}</SectionTitle>
               <Card>
                 {data.dailyResults.slice(0, visibleDays).map((result) => (
                   <View key={result.date} style={styles.day}>
-                    <Text style={[styles.rowValue, { color: theme.text }]}>{formatDate(result.date)}</Text>
+                    <Text style={[styles.rowValue, { color: theme.text }]}>{formatDate(result.date, language)}</Text>
                     <Text style={[styles.label, { color: result.status === 'won' ? theme.primary : theme.warning }]}>
-                      {result.status === 'won' ? uk.daily.won : uk.game.lost}
+                      {result.status === 'won' ? t.daily.won : t.game.lost}
                     </Text>
                     <Text style={[styles.label, { color: theme.muted }]}>
-                      {formatTime(result.elapsedMs)} · {uk.common.mistakes} {result.mistakes}
+                      {formatTime(result.elapsedMs)} · {t.common.mistakes} {result.mistakes}
                     </Text>
                   </View>
                 ))}
                 {visibleDays < data.dailyResults.length && (
-                  <Button label={uk.statistics.more} variant="secondary" onPress={() => setVisibleDays((days) => days + 7)} />
+                  <Button label={t.statistics.more} variant="secondary" onPress={() => setVisibleDays((days) => days + 7)} />
                 )}
               </Card>
             </>
           )}
-          <Button label={uk.statistics.reset} variant="secondary" onPress={() => setResetOpen(true)} />
+          <Button label={t.statistics.reset} variant="secondary" onPress={() => setResetOpen(true)} />
         </>
       )}
       {resetOpen && (
-        <Sheet title={uk.statistics.resetQuestion} onClose={closeReset}>
-          <Text style={[styles.description, { color: theme.muted }]}>{uk.statistics.resetDescription}</Text>
-          {resetError && <Status message={uk.statistics.resetError} />}
-          {resetting && <Status loading message={uk.statistics.resetting} />}
-          <Button label={uk.statistics.resetConfirm} disabled={resetting} onPress={() => void resetStatistics()} />
-          <Button label={uk.common.cancel} variant="secondary" disabled={resetting} onPress={closeReset} />
+        <Sheet title={t.statistics.resetQuestion} onClose={closeReset}>
+          <Text style={[styles.description, { color: theme.muted }]}>{t.statistics.resetDescription}</Text>
+          {resetError && <Status message={t.statistics.resetError} />}
+          {resetting && <Status loading message={t.statistics.resetting} />}
+          <Button label={t.statistics.resetConfirm} disabled={resetting} onPress={() => void resetStatistics()} />
+          <Button label={t.common.cancel} variant="secondary" disabled={resetting} onPress={closeReset} />
         </Sheet>
       )}
     </Page>

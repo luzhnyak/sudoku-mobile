@@ -8,12 +8,13 @@ import { DifficultyMark } from '../src/components/ui/DifficultyMark';
 import { getRepository } from '../src/database';
 import { dailyDifficulty } from '../src/engine';
 import { goBack, useFocusedResource } from '../src/hooks/navigation';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { flushSaves, useSessionStore } from '../src/store/sessionStore';
 import { useTheme } from '../src/theme/theme';
 import { formatDate, localDate } from '../src/utils/format';
 
 export default function DailyScreen() {
+  const { t, language } = useLocalization();
   const theme = useTheme();
   const foreground = useSessionStore((state) => state.foreground);
   const [date, setDate] = useState(localDate);
@@ -55,11 +56,11 @@ export default function DailyScreen() {
 
   return (
     <Page>
-      <PageHeading title={uk.home.daily} subtitle={formatDate(date)} onBack={goBack} />
+      <PageHeading title={t.home.daily} subtitle={formatDate(date, language)} onBack={goBack} />
       {error ? (
-        <Status message={uk.common.error} action={<Button label={uk.common.retry} onPress={retry} />} />
+        <Status message={t.common.error} action={<Button label={t.common.retry} onPress={retry} />} />
       ) : game === undefined ? (
-        <Status loading message={uk.common.loading} />
+        <Status loading message={t.common.loading} />
       ) : game && game.status !== 'playing' ? (
         <GameResult game={game} />
       ) : (
@@ -67,13 +68,13 @@ export default function DailyScreen() {
           <Card>
             <View style={styles.level}>
               <DifficultyMark difficulty={difficulty} />
-              <Text style={[styles.levelText, { color: theme.text }]}>{uk.difficulty[difficulty]}</Text>
+              <Text style={[styles.levelText, { color: theme.text }]}>{t.difficulty[difficulty]}</Text>
             </View>
-            <Text style={[styles.caption, { color: theme.muted }]}>{game ? uk.daily.progress : uk.daily.available}</Text>
+            <Text style={[styles.caption, { color: theme.muted }]}>{game ? t.daily.progress : t.daily.available}</Text>
           </Card>
-          {startFailed && <Status message={uk.common.startError} />}
-          {busy ? <Status loading message={uk.common.generating} /> : (
-            <Button label={game ? uk.home.continue : uk.daily.start} onPress={() => void start()} />
+          {startFailed && <Status message={t.common.startError} />}
+          {busy ? <Status loading message={t.common.generating} /> : (
+            <Button label={game ? t.home.continue : t.daily.start} onPress={() => void start()} />
           )}
         </>
       )}

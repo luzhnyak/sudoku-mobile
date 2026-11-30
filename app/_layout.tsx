@@ -5,11 +5,12 @@ import { AppState, Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Button, Page, Status } from '../src/components/ui/controls';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { flushSaves, useSessionStore } from '../src/store/sessionStore';
 import { useTheme } from '../src/theme/theme';
 
 export default function RootLayout() {
+  const { t } = useLocalization();
   const theme = useTheme();
   const ready = useSessionStore((state) => state.ready);
   const loadFailed = useSessionStore((state) => state.loadFailed);
@@ -38,16 +39,16 @@ export default function RootLayout() {
         <Page>
           <Status
             loading={!loadFailed}
-            message={loadFailed ? uk.common.error : uk.common.loading}
-            action={loadFailed && <Button label={uk.common.retry} onPress={() => void initialize()} />}
+            message={loadFailed ? t.common.error : t.common.loading}
+            action={loadFailed && <Button label={t.common.retry} onPress={() => void initialize()} />}
           />
         </Page>
       )}
       {saveFailed && (
         <View style={[styles.saveError, { backgroundColor: theme.warningTint }]}>
           <Status
-            message={uk.common.saveError}
-            action={<Button label={uk.common.retrySave} onPress={() => void flushSaves()} />}
+            message={t.common.saveError}
+            action={<Button label={t.common.retrySave} onPress={() => void flushSaves()} />}
           />
         </View>
       )}

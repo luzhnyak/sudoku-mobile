@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Card, Page, PageHeading, SectionTitle } from '../src/components/ui/controls';
 import type { Settings } from '../src/game/model';
 import { goBack } from '../src/hooks/navigation';
-import { uk } from '../src/localization/uk';
+import { useLocalization } from '../src/localization/useLocalization';
 import { useSessionStore } from '../src/store/sessionStore';
 import { useTheme } from '../src/theme/theme';
 
@@ -11,47 +11,61 @@ const themes = ['system', 'light', 'dark'] as const;
 const limits = [null, 3, 5, 10] as const;
 type Toggle = 'highlightMatchingNumbers' | 'highlightConflicts' | 'autoRemoveNotes' | 'mistakeCheck' | 'hapticFeedback';
 
-const boardToggles = [
-  ['highlightMatchingNumbers', uk.settings.matching, uk.settings.matchingDetail],
-  ['highlightConflicts', uk.settings.conflicts, uk.settings.conflictsDetail],
-  ['autoRemoveNotes', uk.settings.autoNotes, uk.settings.autoNotesDetail],
-  ['mistakeCheck', uk.settings.mistakes, uk.settings.mistakesDetail],
-] as const;
-
 export default function SettingsScreen() {
+  const { t } = useLocalization();
   const theme = useTheme();
   const settings = useSessionStore((state) => state.settings);
   const change = useSessionStore((state) => state.changeSettings);
 
+  const boardToggles = [
+    ['highlightMatchingNumbers', t.settings.matching, t.settings.matchingDetail],
+    ['highlightConflicts', t.settings.conflicts, t.settings.conflictsDetail],
+    ['autoRemoveNotes', t.settings.autoNotes, t.settings.autoNotesDetail],
+    ['mistakeCheck', t.settings.mistakes, t.settings.mistakesDetail],
+  ] as const;
+
   return (
     <Page fullWidth>
-      <PageHeading title={uk.home.settings} onBack={goBack} inline />
-      <SectionTitle>{uk.settings.appearance}</SectionTitle>
+      <PageHeading title={t.home.settings} onBack={goBack} inline />
+      <SectionTitle>{t.settings.language}</SectionTitle>
+      <Card>
+        <View style={styles.choices}>
+          {(['uk', 'en'] as const).map((choice) => (
+            <Choice
+              key={choice}
+              label={choice === 'uk' ? 'Українська' : 'English'}
+              selected={settings.language === choice}
+              onPress={() => change({ language: choice })}
+            />
+          ))}
+        </View>
+      </Card>
+      <SectionTitle>{t.settings.appearance}</SectionTitle>
       <Card>
         <View style={styles.choices}>
           {themes.map((choice) => (
             <Choice
               key={choice}
-              label={uk.settings[choice]}
+              label={t.settings[choice]}
               selected={settings.theme === choice}
               onPress={() => change({ theme: choice })}
             />
           ))}
         </View>
       </Card>
-      <SectionTitle>{uk.settings.board}</SectionTitle>
+      <SectionTitle>{t.settings.board}</SectionTitle>
       <Card>
         {boardToggles.map(([key, label, detail]) => (
           <ToggleRow key={key} setting={key} label={label} detail={detail} settings={settings} change={change} />
         ))}
         <View style={[styles.limit, { borderTopColor: theme.border }]}>
-          <Text style={[styles.label, { color: theme.text }]}>{uk.settings.limit}</Text>
-          <Text style={[styles.detail, { color: theme.muted }]}>{uk.settings.limitDetail}</Text>
+          <Text style={[styles.label, { color: theme.text }]}>{t.settings.limit}</Text>
+          <Text style={[styles.detail, { color: theme.muted }]}>{t.settings.limitDetail}</Text>
           <View style={styles.choices}>
             {limits.map((limit) => (
               <Choice
                 key={limit ?? 0}
-                label={limit === null ? uk.settings.off : String(limit)}
+                label={limit === null ? t.settings.off : String(limit)}
                 selected={settings.mistakeLimit === limit}
                 disabled={!settings.mistakeCheck}
                 onPress={() => change({ mistakeLimit: limit })}
@@ -60,10 +74,10 @@ export default function SettingsScreen() {
           </View>
         </View>
       </Card>
-      <SectionTitle>{uk.settings.feedback}</SectionTitle>
+      <SectionTitle>{t.settings.feedback}</SectionTitle>
       <Card>
         <ToggleRow
-          setting="hapticFeedback" label={uk.settings.haptics} detail={uk.settings.hapticsDetail}
+          setting="hapticFeedback" label={t.settings.haptics} detail={t.settings.hapticsDetail}
           settings={settings} change={change}
         />
       </Card>

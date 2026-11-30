@@ -16,10 +16,13 @@
       "allowBackup": false,
       "predictiveBackGestureEnabled": true
     },
-    "ios": { "bundleIdentifier": "com.luzhnyak.sudoku" },
+    "ios": {
+      "bundleIdentifier": "com.luzhnyak.sudoku"
+    },
     "plugins": [
       "expo-router",
       "expo-sqlite",
+      "./plugins/withWindowsCmakePaths",
       [
         "expo-splash-screen",
         {
@@ -30,6 +33,19 @@
         }
       ]
     ],
-    "updates": { "enabled": false }
+    "updates": {
+      "enabled": false
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f968c7a3-309e-4382-8235-0a0bd991316f"
+      }
+    },
+    "owner": "luzhnyak"
   }
 }

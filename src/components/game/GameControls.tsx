@@ -5,7 +5,7 @@ import { DIGITS } from '../../engine';
 import type { Board, Difficulty, Digit } from '../../engine';
 import { remainingDigits } from '../../game/rules';
 import { elapsedTime } from '../../gameClock/activeTime';
-import { uk } from '../../localization/uk';
+import { useLocalization } from '../../localization/useLocalization';
 import { useSessionStore } from '../../store/sessionStore';
 import { useTheme } from '../../theme/theme';
 import { formatTime } from '../../utils/format';
@@ -40,33 +40,34 @@ export function GameHeader({ difficulty, daily, mistakes, showMistakes, limit, o
   onBack: () => void;
   onPause: () => void;
 }) {
+  const { t } = useLocalization();
   const theme = useTheme();
   return (
     <View style={styles.header}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={uk.common.back}
+        accessibilityLabel={t.common.back}
         onPress={onBack}
         style={({ pressed }) => [styles.iconButton, { backgroundColor: pressed ? theme.primaryTint : theme.surface, borderColor: theme.border }]}
       >
         <BackIcon />
       </Pressable>
       <View style={styles.headerCopy}>
-        {daily && <Text style={[styles.headerCaption, { color: theme.muted }]}>{uk.home.daily}</Text>}
+        {daily && <Text style={[styles.headerCaption, { color: theme.muted }]}>{t.home.daily}</Text>}
         <View style={styles.level}>
           <DifficultyMark difficulty={difficulty} />
-          <Text accessibilityRole="header" style={[styles.levelText, { color: theme.text }]}>{uk.difficulty[difficulty]}</Text>
+          <Text accessibilityRole="header" style={[styles.levelText, { color: theme.text }]}>{t.difficulty[difficulty]}</Text>
         </View>
         {showMistakes && (
           <Text style={[styles.headerCaption, { color: mistakes ? theme.warning : theme.muted }]}>
-            {uk.common.mistakes} {mistakes}{limit === null ? '' : `/${limit}`}
+            {t.common.mistakes} {mistakes}{limit === null ? '' : `/${limit}`}
           </Text>
         )}
       </View>
       <ActiveClock />
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={uk.game.pause}
+        accessibilityLabel={t.game.pause}
         onPress={onPause}
         style={({ pressed }) => [styles.iconButton, { backgroundColor: pressed ? theme.primaryTint : theme.surface, borderColor: theme.border }]}
       >
@@ -112,6 +113,7 @@ export const NumberPad = memo(function NumberPad({ board, solution, onDigit, dis
   onDigit: (digit: Digit) => void;
   disabled: boolean;
 }) {
+  const { t } = useLocalization();
   const theme = useTheme();
   const remaining = remainingDigits(board, solution);
 
@@ -120,7 +122,7 @@ export const NumberPad = memo(function NumberPad({ board, solution, onDigit, dis
       {DIGITS.map((digit) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={uk.game.digitKey(digit, remaining[digit])}
+          accessibilityLabel={t.game.digitKey(digit, remaining[digit])}
           accessibilityState={{ disabled }}
           key={digit}
           disabled={disabled}

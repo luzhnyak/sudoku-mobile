@@ -10,7 +10,8 @@ import { SudokuBoard } from '../src/components/game/SudokuBoard';
 import { Button, Card, Page, PageHeading, Sheet, Status } from '../src/components/ui/controls';
 import type { Digit } from '../src/engine';
 import { goBack } from '../src/hooks/navigation';
-import { uk } from '../src/localization/uk';
+import { localizeHint } from '../src/localization/hints';
+import { useLocalization } from '../src/localization/useLocalization';
 import { useSessionStore } from '../src/store/sessionStore';
 import { layout, useTheme } from '../src/theme/theme';
 import { formatTime } from '../src/utils/format';
@@ -24,12 +25,14 @@ function returnHome() {
 }
 
 export default function GameScreen() {
+  const { t, language } = useLocalization();
   const theme = useTheme();
   const game = useSessionStore((state) => state.game);
   const settings = useSessionStore((state) => state.settings);
   const selected = useSessionStore((state) => state.selected);
   const notesMode = useSessionStore((state) => state.notesMode);
   const hint = useSessionStore((state) => state.hint);
+  const hintText = hint ? localizeHint(hint, language) : null;
   const feedback = useSessionStore((state) => state.feedback);
   const paused = useSessionStore((state) => state.paused);
   const busy = useSessionStore((state) => state.busy);
@@ -54,7 +57,7 @@ export default function GameScreen() {
   }, []);
 
   if (game === null) {
-    return <Page><Button label={uk.common.home} onPress={returnHome} /></Page>;
+    return <Page><Button label={t.common.home} onPress={returnHome} /></Page>;
   }
 
   const session = useSessionStore.getState();
@@ -62,12 +65,12 @@ export default function GameScreen() {
     const canRetry = game.status === 'lost' && game.type === 'classic';
     return (
       <Page>
-        <PageHeading title={game.type === 'daily' ? uk.daily.result : uk.appName} onBack={goBack} />
+        <PageHeading title={game.type === 'daily' ? t.daily.result : t.appName} onBack={goBack} />
         <GameResult game={game} />
-        {retryFailed && <Status message={uk.common.startError} />}
+        {retryFailed && <Status message={t.common.startError} />}
         {canRetry && (
           <Button
-            label={uk.game.restart}
+            label={t.game.restart}
             disabled={busy}
             onPress={() => {
               setRetryFailed(false);
@@ -76,11 +79,11 @@ export default function GameScreen() {
           />
         )}
         <Button
-          label={uk.home.newGame}
+          label={t.home.newGame}
           variant={canRetry ? 'secondary' : 'primary'}
           onPress={() => setSheet('newGame')}
         />
-        <Button label={uk.common.home} variant="quiet" onPress={returnHome} />
+        <Button label={t.common.home} variant="quiet" onPress={returnHome} />
         {sheet === 'newGame' && (
           <NewGameSheet onClose={closeSheet} onStarted={() => setRetryFailed(false)} />
         )}
@@ -91,19 +94,19 @@ export default function GameScreen() {
   if (paused) {
     return (
       <Page>
-        <PageHeading title={uk.game.pause} subtitle={uk.difficulty[game.difficulty]} onBack={goBack} />
+        <PageHeading title={t.game.pause} subtitle={t.difficulty[game.difficulty]} onBack={goBack} />
         <Card>
-          <Text style={[styles.pauseCaption, { color: theme.muted }]}>{uk.common.time}</Text>
+          <Text style={[styles.pauseCaption, { color: theme.muted }]}>{t.common.time}</Text>
           <Text style={[styles.pauseTime, { color: theme.text }]}>{formatTime(game.elapsedMs)}</Text>
         </Card>
-        <Button label={uk.game.resume} glyph="▶" onPress={() => session.setPaused(false)} />
-        <Button label={uk.game.restart} variant="secondary" onPress={() => setSheet('restart')} />
-        <Button label={uk.common.home} variant="quiet" onPress={returnHome} />
+        <Button label={t.game.resume} glyph="▶" onPress={() => session.setPaused(false)} />
+        <Button label={t.game.restart} variant="secondary" onPress={() => setSheet('restart')} />
+        <Button label={t.common.home} variant="quiet" onPress={returnHome} />
         {sheet === 'restart' && (
-          <Sheet title={uk.game.restartQuestion} onClose={closeSheet}>
-            <Text style={[styles.message, { color: theme.muted }]}>{uk.game.restartDescription}</Text>
-            <Button label={uk.game.restart} onPress={() => { closeSheet(); session.restartGame(); }} />
-            <Button label={uk.common.cancel} variant="quiet" onPress={closeSheet} />
+          <Sheet title={t.game.restartQuestion} onClose={closeSheet}>
+            <Text style={[styles.message, { color: theme.muted }]}>{t.game.restartDescription}</Text>
+            <Button label={t.game.restart} onPress={() => { closeSheet(); session.restartGame(); }} />
+            <Button label={t.common.cancel} variant="quiet" onPress={closeSheet} />
           </Sheet>
         )}
       </Page>
@@ -112,14 +115,14 @@ export default function GameScreen() {
 
   const canEdit = selected !== null && game.puzzle[selected] === 0;
   const tools = [
-    { label: uk.game.undo, short: uk.game.undoShort, glyph: '↶', action: () => playAction(session.undoMove), disabled: game.cursor === 0 },
-    { label: uk.game.redo, short: uk.game.redoShort, glyph: '↷', action: () => playAction(session.redoMove), disabled: game.cursor >= game.history.length },
+    { label: t.game.undo, short: t.game.undoShort, glyph: '↶', action: () => playAction(session.undoMove), disabled: game.cursor === 0 },
+    { label: t.game.redo, short: t.game.redoShort, glyph: '↷', action: () => playAction(session.redoMove), disabled: game.cursor >= game.history.length },
     {
-      label: uk.game.erase, short: uk.game.erase, glyph: '⌫', action: () => playAction(session.eraseSelected),
+      label: t.game.erase, short: t.game.erase, glyph: '⌫', action: () => playAction(session.eraseSelected),
       disabled: !canEdit || !(game.board[selected] || game.notes[selected]),
     },
-    { label: uk.game.notes, short: uk.game.notes, glyph: '✎', action: session.toggleNotes, active: notesMode },
-    { label: uk.game.hint, short: uk.game.hint, glyph: '✦', action: () => setSheet('hint') },
+    { label: t.game.notes, short: t.game.notes, glyph: '✎', action: session.toggleNotes, active: notesMode },
+    { label: t.game.hint, short: t.game.hint, glyph: '✦', action: () => setSheet('hint') },
   ];
 
   const boardSize = viewport && Math.min(
@@ -156,20 +159,20 @@ export default function GameScreen() {
         <NumberPad board={game.board} solution={game.solution} onDigit={onDigit} disabled={!canEdit} />
         {(hint || feedback) && (
           <View accessibilityLiveRegion="polite" style={[styles.hint, { backgroundColor: theme.hintTint }]}>
-            {hint && <Text style={[styles.hintTitle, { color: theme.hint }]}>{hint.technique}</Text>}
+            {hint && <Text style={[styles.hintTitle, { color: theme.hint }]}>{hintText?.technique}</Text>}
             <Text style={[styles.message, { color: theme.hint }]}>
-              {hint?.explanation ?? (feedback ? uk.game[feedback] : '')}
+              {hintText?.explanation ?? (feedback ? t.game[feedback] : '')}
             </Text>
             {hint && !hint.placement && (
-              <Button label={uk.game.nextHint} variant="quiet" onPress={session.explainMove} />
+              <Button label={t.game.nextHint} variant="quiet" onPress={session.explainMove} />
             )}
           </View>
         )}
       </View>
       {sheet === 'hint' && (
-        <Sheet title={uk.game.hint} onClose={closeSheet}>
-          <Button label={uk.game.explain} onPress={() => { closeSheet(); session.explainMove(); }} />
-          <Button label={uk.game.reveal} variant="secondary" onPress={() => { closeSheet(); playAction(session.revealDigit); }} />
+        <Sheet title={t.game.hint} onClose={closeSheet}>
+          <Button label={t.game.explain} onPress={() => { closeSheet(); session.explainMove(); }} />
+          <Button label={t.game.reveal} variant="secondary" onPress={() => { closeSheet(); playAction(session.revealDigit); }} />
         </Sheet>
       )}
     </Page>
