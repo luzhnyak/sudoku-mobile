@@ -1,0 +1,8 @@
+icon.png: Blue icon with a three-by-three grid, digits 3, 5 and 9, and a highlighted center cell.
+featureGraphic.png: Sudoku: a little logic, a daily moment for you. Four levels, daily puzzles and offline play beside a Sudoku grid.
+01-game.png: Light Sudoku board with a selected cell, number pad, pencil notes and hints.
+02-home.png: Home screen with a new game button, daily challenge, statistics and settings.
+03-difficulty.png: Choice of Easy, Medium, Hard and Expert difficulty levels.
+04-hint.png: Sudoku board with a highlighted cell and a written explanation of the next logical step.
+05-daily.png: Daily Sudoku with a date, difficulty level and button to start the challenge.
+06-dark.png: Sudoku in dark mode with contrasting digits and highlighted cells.

@@ -10,6 +10,7 @@ export default function HelpScreen() {
   const { t } = useLocalization();
   const theme = useTheme();
   const version = Constants.expoConfig?.version;
+  const buildNumber = Constants.expoConfig?.extra?.buildNumber;
   const bodyStyle = [styles.body, { color: theme.text }];
 
   return (
@@ -27,7 +28,11 @@ export default function HelpScreen() {
       <Card>
         <SectionTitle>{t.help.aboutTitle}</SectionTitle>
         <Text style={bodyStyle}>{t.help.about}</Text>
-        {version && <Text style={[styles.version, { color: theme.muted }]}>{t.help.version(version)}</Text>}
+        {version && (
+          <Text style={[styles.version, { color: theme.muted }]}>
+            {t.help.version(version, typeof buildNumber === 'string' ? buildNumber : undefined)}
+          </Text>
+        )}
         <Text style={[styles.dedication, { color: theme.primary }]}>{t.help.dedication}</Text>
       </Card>
     </Page>

@@ -64,7 +64,7 @@ export const en: Translations = {
     remaining: 'The small number below each digit shows how many more of that digit need to be placed correctly.',
     aboutTitle: 'About',
     about: 'Enjoy four difficulty levels, daily challenges, and statistics. Progress is saved automatically so you can continue later. You can play offline.',
-    version: (version) => `Version ${version}`,
+    version: (version, buildNumber) => `Version ${version}${buildNumber ? ` · build ${buildNumber}` : ''}`,
     dedication: 'Created especially for Mariia Hryhorivna.',
   },
 };

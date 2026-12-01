@@ -1,0 +1,176 @@
+{
+    "generatedAt":  "2026-11-30T07:18:27.8075270Z",
+    "package":  "com.luzhnyak.sudoku",
+    "texts":  [
+                  {
+                      "file":  "uk-UA/title.txt",
+                      "characters":  28,
+                      "limit":  30
+                  },
+                  {
+                      "file":  "uk-UA/short_description.txt",
+                      "characters":  72,
+                      "limit":  80
+                  },
+                  {
+                      "file":  "uk-UA/full_description.txt",
+                      "characters":  1248,
+                      "limit":  4000
+                  },
+                  {
+                      "file":  "uk-UA/release_notes.txt",
+                      "characters":  197,
+                      "limit":  500
+                  },
+                  {
+                      "file":  "en-US/title.txt",
+                      "characters":  22,
+                      "limit":  30
+                  },
+                  {
+                      "file":  "en-US/short_description.txt",
+                      "characters":  78,
+                      "limit":  80
+                  },
+                  {
+                      "file":  "en-US/full_description.txt",
+                      "characters":  1239,
+                      "limit":  4000
+                  },
+                  {
+                      "file":  "en-US/release_notes.txt",
+                      "characters":  199,
+                      "limit":  500
+                  }
+              ],
+    "images":  [
+                   {
+                       "file":  "uk-UA/images/featureGraphic.png",
+                       "width":  1024,
+                       "height":  500,
+                       "bytes":  22169,
+                       "pngColorType":  2,
+                       "sha256":  "c94876a4b51e50cd9b951bdee5cdc81b9a70eb289ef7c5791187d92f8e9594cf"
+                   },
+                   {
+                       "file":  "uk-UA/images/icon.png",
+                       "width":  512,
+                       "height":  512,
+                       "bytes":  7631,
+                       "pngColorType":  2,
+                       "sha256":  "59d0b9b0edb937b22b839ec7c869c8aa021c7ffe2a21248ddcee3131d75f9820"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/01-game.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  130603,
+                       "pngColorType":  2,
+                       "sha256":  "c2bfc6d9f5ab29fc2bbe5ae195dc03fb4424ee4818b09de03cc20dd97750a435"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/02-home.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  87171,
+                       "pngColorType":  2,
+                       "sha256":  "734fb4323b0ee2b30b4953fa0e23223da34a5f81f8e498c6f807e7c9f5388eab"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/03-difficulty.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  80229,
+                       "pngColorType":  2,
+                       "sha256":  "dd6cf8f4882e4e22419e0993609fcf2218cd22e0ee22f8b24838affddef0e804"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/04-hint.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  137444,
+                       "pngColorType":  2,
+                       "sha256":  "4ea34689b800a019977189ffb7c45ac3f307784a97ee9a5ffb3d2359e642c466"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/05-daily.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  53644,
+                       "pngColorType":  2,
+                       "sha256":  "fb0e66455c5186d70b04fc167bdf390be8de560d0c1b817b72e45b412766ea9d"
+                   },
+                   {
+                       "file":  "uk-UA/images/phoneScreenshots/06-dark.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  130714,
+                       "pngColorType":  2,
+                       "sha256":  "f1e146aeb5d540450489b8522e7921daaac03e0b8a5c903a91e60706fabf6681"
+                   },
+                   {
+                       "file":  "en-US/images/featureGraphic.png",
+                       "width":  1024,
+                       "height":  500,
+                       "bytes":  22544,
+                       "pngColorType":  2,
+                       "sha256":  "e9c1373ed21e6decca448aa4c2d7ee71ca96f8b0646a4d4e4fff7b15917c4ebf"
+                   },
+                   {
+                       "file":  "en-US/images/icon.png",
+                       "width":  512,
+                       "height":  512,
+                       "bytes":  7631,
+                       "pngColorType":  2,
+                       "sha256":  "59d0b9b0edb937b22b839ec7c869c8aa021c7ffe2a21248ddcee3131d75f9820"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/01-game.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  130161,
+                       "pngColorType":  2,
+                       "sha256":  "55548000bf9aa19bf996c63f6707d1624663cc4fb6141356b75eba3e935c1416"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/02-home.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  84675,
+                       "pngColorType":  2,
+                       "sha256":  "c021e8ddc94bc8bfb33cabff30ebb97b07dee7465c2f48f4b42e6e87c34008a9"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/03-difficulty.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  77660,
+                       "pngColorType":  2,
+                       "sha256":  "66bba67a6c32d003d04ae4854fadf6e2f0236ab37c0a953d31a4634d26a660c4"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/04-hint.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  137816,
+                       "pngColorType":  2,
+                       "sha256":  "e96a8bd18c69a9b8722fd38390366e985eac0e1bf0cb3cae177aefd03b5bfb86"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/05-daily.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  53573,
+                       "pngColorType":  2,
+                       "sha256":  "5c71abbbd456538190bd5a17a4d845bdeb51a6c93c62f58455728affd32216dc"
+                   },
+                   {
+                       "file":  "en-US/images/phoneScreenshots/06-dark.png",
+                       "width":  1080,
+                       "height":  1920,
+                       "bytes":  128512,
+                       "pngColorType":  2,
+                       "sha256":  "aa7ba9bee546338d2f5663e71767940ad4cb6999c9adc75c5fe6cb2010741f05"
+                   }
+               ]
+}

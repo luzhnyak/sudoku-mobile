@@ -1,0 +1,1 @@
+Offline Sudoku with 4 difficulty levels, daily puzzles and step-by-step hints.

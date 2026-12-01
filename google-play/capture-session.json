@@ -1,0 +1,13 @@
+{
+    "package":  "com.luzhnyak.sudoku",
+    "version":  "1.0.0",
+    "android":  "17",
+    "api":  37,
+    "emulator":  "Medium_Phone / x86_64",
+    "size":  "1080x1920",
+    "density":  420,
+    "apkSha256":  "88e722f6d283937775ff77040bc31650541f196fa65a7e2c635b53a3de281287",
+    "sourceCommit":  "c8df8beabf8edc214b6a9e458335e8ca2b177285",
+    "build":  "Gradle :app:assembleRelease; x86_64; successful",
+    "windowsBuildNote":  "Temporary Reanimated CMAKE_OBJECT_PATH_MAX=220 and app CMake staging on a short drive mapping; game sources and dependencies unchanged."
+}
